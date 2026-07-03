@@ -17,3 +17,4 @@ Gerenciar produtos, fornecedores e movimentações de estoque através de uma ap
 - Dioclecio Ricardo da Cunha Martins
 - Daniel Petrônio de Souza Filho
 - João Vitor de Melo Costa
+- jose Lenilson Barbosa de Carvalho Filho
