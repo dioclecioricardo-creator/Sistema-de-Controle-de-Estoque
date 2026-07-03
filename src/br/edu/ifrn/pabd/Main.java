@@ -5,25 +5,34 @@ import java.util.List;
 public class Main {
     public static void main(String[] args) throws Exception {
 
-        AlunoDAO dao = new AlunoDAO();
+        // Instancia o DAO de Produtos
+        ProdutoDAO dao = new ProdutoDAO();
 
-        Aluno novo = new Aluno();
-        novo.setNome("Carlos");
-        novo.setIdade(21);
+        // 1. INSERIR um novo produto
+        Produto novo = new Produto();
+        novo.setCodigoProduto(101);
+        novo.setDescricao("Pizza Grande Calabresa");
+        novo.setPreco(45.90);
         dao.inserir(novo);
+        System.out.println("Produto inserido com sucesso!");
 
-        List<Aluno> alunos = dao.listar();
-        System.out.println("Lista de alunos:");
-        for (Aluno a : alunos) {
-            System.out.println(a.getId() + " - " + a.getNome() + " - " + a.getIdade());
+        // 2. LISTAR todos os produtos
+        List<Produto> produtos = dao.listar();
+        System.out.println("\nLista de produtos no banco:");
+        for (Produto p : produtos) {
+            System.out.println(p.getCodigoProduto() + " - " + p.getDescricao() + " - R$ " + p.getPreco());
         }
 
-        Aluno atualizar = new Aluno();
-        atualizar.setId(1);
-        atualizar.setNome("Carlos Silva");
-        atualizar.setIdade(22);
+        // 3. ATUALIZAR um produto existente
+        Produto atualizar = new Produto();
+        atualizar.setCodigoProduto(101); // Mesmo código para atualizar o que criamos
+        atualizar.setDescricao("Pizza Grande Calabresa c/ Borda");
+        atualizar.setPreco(52.00);
         dao.atualizar(atualizar);
+        System.out.println("\nProduto atualizado com sucesso!");
 
-        dao.deletar(2);
+        // 4. DELETAR um produto pelo código (Ex: deletando o produto de código 102)
+        dao.deletar(102);
+        System.out.println("\nTentativa de deleção concluída.");
     }
 }
