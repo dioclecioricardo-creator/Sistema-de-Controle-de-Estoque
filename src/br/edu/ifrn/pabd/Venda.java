@@ -6,10 +6,9 @@ import java.time.LocalTime;
 public class Venda {
 
     private String identificador;
-    private LocalDate data;
-    private LocalTime hora;
     private int idCliente;
     private int codigo;
+    private int idFuncionario;
 
     public String getIdentificador() { return identificador; }
     public void setIdentificador(String identificador) { this.identificador = identificador; }
@@ -25,4 +24,7 @@ public class Venda {
 
     public int getCodigo() { return codigo; }
     public void setCodigo(int codigo) { this.codigo = codigo; }
+
+    public int getCodigo() { return Funcionario; }
+    public void setCodigo(int codigo) { this.codigo = funcionario; }
 }
