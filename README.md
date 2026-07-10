@@ -16,7 +16,7 @@ Gerenciar produtos, fornecedores e movimentações de estoque através de uma ap
 ## Integrantes
 - Dioclecio Ricardo da Cunha Martins -  Fez os codigos dos java
 - Daniel Petrônio de Souza Filho - fez o github
-- João Vitor de Melo Costa - criou as historias no github(issus)
+- João Vitor de Melo Costa - criou as historias no github(issues)
 - jose Lenilson Barbosa de Carvalho Filho - fez as historias
 
 ## DER_Diagram
