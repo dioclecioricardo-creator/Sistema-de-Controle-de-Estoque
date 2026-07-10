@@ -7,97 +7,71 @@ import java.util.List;
 public class ItemVendaDAO {
 
     private String url = "jdbc:mysql://localhost:3306/Bellaluna";
-    private String user = "prof";
-    private String password = "1234";
+    private String user = "root";
+    private String password = "123456";
 
     public void inserir(ItemVenda itemVenda) throws SQLException {
-        // Definir o comando SQL de inserção com parâmetros (?)
-        String sql = "INSERT INTO Itens_de_vendas (Codigo, Identificador, Codigo_Produto) VALUES (?, ?, ?)";
+        // SQL ajustado para as colunas reais do banco
+        String sql = "INSERT INTO Itens_de_vendas (Identificador_Venda, Codigo_Produto, quantidade) VALUES (?, ?, ?)";
 
-        // Abrir conexão com o banco de dados e criar o PreparedStatement usando o SQL
         try (Connection conn = DriverManager.getConnection(url, user, password);
              PreparedStatement stmt = conn.prepareStatement(sql)) {
 
-            // Substituir os parâmetros pelos dados do item de venda
-            stmt.setInt(1, itemVenda.getCodigo());
-            stmt.setString(2, itemVenda.getIdentificador());
-            stmt.setInt(3, itemVenda.getCodigoProduto());
+            stmt.setString(1, itemVenda.getIdentificadorVenda());
+            stmt.setInt(2, itemVenda.getCodigoProduto());
+            stmt.setInt(3, itemVenda.getQuantidade());
 
-            // Executar o comando de inserção no banco
             stmt.executeUpdate();
-
-            // Exibir mensagem de confirmação
             System.out.println("Item de venda inserido com sucesso!");
         }
     }
 
     public List<ItemVenda> listar() throws SQLException {
-        // Criar uma lista para armazenar os itens de venda
         List<ItemVenda> lista = new ArrayList<>();
+        String sql = "SELECT Identificador_Venda, Codigo_Produto, quantidade FROM Itens_de_vendas";
 
-        // Definir o comando SQL para buscar os itens de venda no banco
-        String sql = "SELECT Codigo, Identificador, Codigo_Produto FROM Itens_de_vendas";
-
-        // Abrir conexão com o banco de dados e criar o Statement para executar o SQL
         try (Connection conn = DriverManager.getConnection(url, user, password);
              Statement stmt = conn.createStatement();
-             // Executar a consulta e armazenar no ResultSet
              ResultSet rs = stmt.executeQuery(sql)) {
 
-            // Percorrer os resultados retornados pelo banco
             while (rs.next()) {
-                // Criar um novo objeto ItemVenda
                 ItemVenda itemVenda = new ItemVenda();
-
-                // Recuperar os dados do ResultSet e atribuir ao objeto
-                itemVenda.setCodigo(rs.getInt("Codigo"));
-                itemVenda.setIdentificador(rs.getString("Identificador"));
+                itemVenda.setIdentificadorVenda(rs.getString("Identificador_Venda"));
                 itemVenda.setCodigoProduto(rs.getInt("Codigo_Produto"));
-
-                // Adicionar o objeto ItemVenda na lista
+                itemVenda.setQuantidade(rs.getInt("quantidade"));
                 lista.add(itemVenda);
             }
         }
-        // Retornar a lista de itens de venda
         return lista;
     }
 
     public void atualizar(ItemVenda itemVenda) throws SQLException {
-        // Definir o comando SQL de atualização com parâmetros (?)
-        String sql = "UPDATE Itens_de_vendas SET Identificador = ?, Codigo_Produto = ? WHERE Codigo = ?";
+        // Como a chave é composta, o WHERE precisa de ambos para identificar o registro único
+        String sql = "UPDATE Itens_de_vendas SET quantidade = ? WHERE Identificador_Venda = ? AND Codigo_Produto = ?";
 
-        // Abrir conexão com o banco de dados e criar o PreparedStatement usando o SQL
         try (Connection conn = DriverManager.getConnection(url, user, password);
              PreparedStatement stmt = conn.prepareStatement(sql)) {
 
-            // Substituir os parâmetros pelos dados do item de venda
-            stmt.setString(1, itemVenda.getIdentificador());
-            stmt.setInt(2, itemVenda.getCodigoProduto());
-            stmt.setInt(3, itemVenda.getCodigo());
+            stmt.setInt(1, itemVenda.getQuantidade());
+            stmt.setString(2, itemVenda.getIdentificadorVenda());
+            stmt.setInt(3, itemVenda.getCodigoProduto());
 
-            // Executar o comando de atualização no banco
             stmt.executeUpdate();
-
-            // Exibir mensagem de confirmação
             System.out.println("Item de venda atualizado com sucesso!");
         }
     }
 
-    public void deletar(int codigo) throws SQLException {
-        // Definir o comando SQL de remoção com parâmetro (?)
-        String sql = "DELETE FROM Itens_de_vendas WHERE Codigo = ?";
+    public void deletar(String identificadorVenda, int codigoProduto) throws SQLException {
+        // Exclusão baseada na chave primária composta
+        String sql = "DELETE FROM Itens_de_vendas WHERE Identificador_Venda = ? AND Codigo_Produto = ?";
 
-        // Abrir conexão com o banco de dados e criar o PreparedStatement usando o SQL
         try (Connection conn = DriverManager.getConnection(url, user, password);
              PreparedStatement stmt = conn.prepareStatement(sql)) {
 
-            // Substituir o parâmetro pelo codigo do item de venda
-            stmt.setInt(1, codigo);
+            stmt.setString(1, identificadorVenda);
+            stmt.setInt(2, codigoProduto);
 
-            // Executar o comando de exclusão no banco
             stmt.executeUpdate();
-
-            // Exibir mensagem de confirmação
             System.out.println("Item de venda deletado com sucesso!");
         }
     }

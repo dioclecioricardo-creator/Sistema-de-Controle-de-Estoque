@@ -2,16 +2,16 @@ package br.edu.ifrn.pabd;
 
 public class ItemVenda {
 
-    private int codigo;
-    private String identificador;
+    private String identificadorVenda;
     private int codigoProduto;
+    private int quantidade; 
 
-    public int getCodigo() { return codigo; }
-    public void setCodigo(int codigo) { this.codigo = codigo; }
-
-    public String getIdentificador() { return identificador; }
-    public void setIdentificador(String identificador) { this.identificador = identificador; }
+    public String getIdentificadorVenda() { return identificadorVenda; }
+    public void setIdentificadorVenda(String identificadorVenda) { this.identificadorVenda = identificadorVenda; }
 
     public int getCodigoProduto() { return codigoProduto; }
     public void setCodigoProduto(int codigoProduto) { this.codigoProduto = codigoProduto; }
+
+    public int getQuantidade() { return quantidade; }
+    public void setQuantidade(int quantidade) { this.quantidade = quantidade; }
 }

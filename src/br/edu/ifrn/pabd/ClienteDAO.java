@@ -7,8 +7,8 @@ import java.util.List;
 public class ClienteDAO {
 
     private String url = "jdbc:mysql://localhost:3306/Bellaluna";
-    private String user = "prof";
-    private String password = "1234";
+    private String user = "root";
+    private String password = "123456";
 
     public void inserir(Cliente cliente) throws SQLException {
         // Definir o comando SQL de inserção com parâmetros (?)

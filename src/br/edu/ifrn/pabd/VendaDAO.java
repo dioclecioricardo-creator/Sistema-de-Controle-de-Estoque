@@ -7,12 +7,12 @@ import java.util.List;
 public class VendaDAO {
 
     private String url = "jdbc:mysql://localhost:3306/Bellaluna";
-    private String user = "prof";
-    private String password = "1234";
+    private String user = "root";
+    private String password = "123456";
 
     public void inserir(Venda venda) throws SQLException {
-        // Atualizado para incluir ID_Funcionario
-        String sql = "INSERT INTO Vendas (identificador, Data, Hora, ID_CLIENTE, Codigo, ID_Funcionario) VALUES (?, ?, ?, ?, ?, ?)";
+        
+        String sql = "INSERT INTO Vendas (identificador, Data, Hora, ID_CLIENTE, ID_Funcionario) VALUES (?, ?, ?, ?, ?)";
 
         try (Connection conn = DriverManager.getConnection(url, user, password);
              PreparedStatement stmt = conn.prepareStatement(sql)) {
@@ -21,8 +21,7 @@ public class VendaDAO {
             stmt.setDate(2, java.sql.Date.valueOf(venda.getData())); 
             stmt.setTime(3, java.sql.Time.valueOf(venda.getHora())); 
             stmt.setInt(4, venda.getIdCliente());
-            stmt.setInt(5, venda.getCodigo());
-            stmt.setInt(6, venda.getIdFuncionario()); // <-- Novo campo adicionado
+            stmt.setInt(5, venda.getIdFuncionario());
 
             stmt.executeUpdate();
             System.out.println("Venda inserida com sucesso!");
@@ -32,8 +31,7 @@ public class VendaDAO {
     public List<Venda> listar() throws SQLException {
         List<Venda> lista = new ArrayList<>();
 
-        // Atualizado para buscar ID_Funcionario
-        String sql = "SELECT identificador, Data, Hora, ID_CLIENTE, Codigo, ID_Funcionario FROM Vendas";
+        String sql = "SELECT identificador, Data, Hora, ID_CLIENTE, ID_Funcionario FROM Vendas";
 
         try (Connection conn = DriverManager.getConnection(url, user, password);
              Statement stmt = conn.createStatement();
@@ -46,8 +44,7 @@ public class VendaDAO {
                 venda.setData(rs.getDate("Data").toLocalDate());
                 venda.setHora(rs.getTime("Hora").toLocalTime());
                 venda.setIdCliente(rs.getInt("ID_CLIENTE"));
-                venda.setCodigo(rs.getInt("Codigo"));
-                venda.setIdFuncionario(rs.getInt("ID_Funcionario")); // <-- Novo campo adicionado
+                venda.setIdFuncionario(rs.getInt("ID_Funcionario"));
 
                 lista.add(venda);
             }
@@ -56,8 +53,8 @@ public class VendaDAO {
     }
 
     public void atualizar(Venda venda) throws SQLException {
-        // Atualizado para alterar também o ID_Funcionario se necessário
-        String sql = "UPDATE Vendas SET Data = ?, Hora = ?, ID_CLIENTE = ?, Codigo = ?, ID_Funcionario = ? WHERE identificador = ?";
+       
+        String sql = "UPDATE Vendas SET Data = ?, Hora = ?, ID_CLIENTE = ?, ID_Funcionario = ? WHERE identificador = ?";
 
         try (Connection conn = DriverManager.getConnection(url, user, password);
              PreparedStatement stmt = conn.prepareStatement(sql)) {
@@ -65,9 +62,8 @@ public class VendaDAO {
             stmt.setDate(1, java.sql.Date.valueOf(venda.getData()));
             stmt.setTime(2, java.sql.Time.valueOf(venda.getHora()));
             stmt.setInt(3, venda.getIdCliente());
-            stmt.setInt(4, venda.getCodigo());
-            stmt.setInt(5, venda.getIdFuncionario()); // <-- Novo campo adicionado
-            stmt.setString(6, venda.getIdentificador());
+            stmt.setInt(4, venda.getIdFuncionario());
+            stmt.setString(5, venda.getIdentificador());
 
             stmt.executeUpdate();
             System.out.println("Venda atualizada com sucesso!");
