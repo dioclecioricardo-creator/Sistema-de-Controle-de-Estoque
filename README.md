@@ -1,3 +1,4 @@
+<img width="656" height="427" alt="DER_Diagram" src="https://github.com/user-attachments/assets/7b0c2969-529c-4d75-b139-8c2a983f35e4" />
 # Sistema de Controle de Estoque
 
 Sistema desenvolvido para o Trabalho Integrador das disciplinas de Projeto de Desenvolvimento de Software (PDS) e Programação com Acesso a Banco de Dados (PABD).
